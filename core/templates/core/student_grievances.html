@@ -1,0 +1,55 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Your Grievances</h2>
+    <hr>
+
+    {% if grievances %}
+        <table class="table table-bordered table-striped mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>Internship</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Response</th>
+                    <th>Date Submitted</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for g in grievances %}
+                <tr>
+                    <td>{{ g.allocation.internship.title }}</td>
+                    <td>{{ g.message }}</td>
+
+                    <td>
+                        {% if g.status == "pending" %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% elif g.status == "approved" %}
+                            <span class="badge bg-success">Approved</span>
+                        {% elif g.status == "rejected" %}
+                            <span class="badge bg-danger">Rejected</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if g.response %}
+                            {{ g.response }}
+                        {% else %}
+                            <span class="text-muted">No response yet</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ g.created_at|date:"d M Y, h:i A" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="alert alert-info mt-3">
+            You have not submitted any grievances.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Student Dashboard</h2>
+<p><strong>CGPA:</strong> {{ student.cgpa }}</p>
+<p><strong>Department:</strong> {{ student.department }}</p>
+<p><strong>Semester:</strong> {{ student.semester }}</p>
+<hr>
+<h4>Current Allocation</h4>
+{% if allocation and allocation.internship %}
+  <p>You have been allotted: <strong>{{ allocation.internship.title }}</strong> at {{ allocation.internship.organization.name }}</p>
+{% elif allocation %}
+  <p>You were not allotted any internship in this round.</p>
+{% else %}
+  <p>Allotment not yet run.</p>
+{% endif %}
+<a href="{% url 'student_preferences' %}" class="btn btn-primary mt-3 me-2">Edit Preferences</a>
+<a href="{% url 'view_allocation' %}" class="btn btn-outline-secondary mt-3 me-2">View Allocation</a>
+<a href="{% url 'raise_grievance' %}" class="btn btn-danger mt-3">Raise Grievance</a>
+{% endblock %}

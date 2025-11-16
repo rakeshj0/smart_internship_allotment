@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Raise Grievance</h2>
+{% if allocation and allocation.internship %}
+  <p>Current Allocation: <strong>{{ allocation.internship.title }}</strong> at {{ allocation.internship.organization.name }}</p>
+{% endif %}
+<form method="post" class="col-md-6 mt-3">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-danger">Submit Grievance</button>
+</form>
+{% endblock %}

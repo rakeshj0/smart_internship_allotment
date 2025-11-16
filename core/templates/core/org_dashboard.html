@@ -1,0 +1,23 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Organization Dashboard</h2>
+<p><strong>Organization:</strong> {{ org.name }}</p>
+<p>{{ org.description }}</p>
+<hr>
+<h4>Your Internship Positions</h4>
+<table class="table table-striped">
+  <thead><tr><th>Title</th><th>CGPA Cutoff</th><th>Seats</th><th>Active</th></tr></thead>
+  <tbody>
+  {% for i in internships %}
+    <tr>
+      <td>{{ i.title }}</td>
+      <td>{{ i.cgpa_cutoff }}</td>
+      <td>{{ i.seats }}</td>
+      <td>{{ i.is_active|yesno:"Yes,No" }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="4">No internships yet (add via admin).</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

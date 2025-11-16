@@ -1,0 +1,23 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Run Allotment Algorithm (Admin)</h2>
+<form method="post" class="mb-3">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-warning">Run Allocation Now</button>
+</form>
+<h4>Current Allocations</h4>
+<table class="table table-striped">
+  <thead><tr><th>Student</th><th>Internship</th><th>Allocated At</th></tr></thead>
+  <tbody>
+  {% for a in allocations %}
+    <tr>
+      <td>{{ a.student }}</td>
+      <td>{% if a.internship %}{{ a.internship }}{% else %}Not Allotted{% endif %}</td>
+      <td>{{ a.allocated_at }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="3">No allocations yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

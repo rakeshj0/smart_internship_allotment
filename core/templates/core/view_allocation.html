@@ -1,0 +1,11 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>My Allocation</h2>
+{% if allocation and allocation.internship %}
+  <p>You have been allotted: <strong>{{ allocation.internship.title }}</strong> at {{ allocation.internship.organization.name }}</p>
+{% elif allocation %}
+  <p>You were not allotted any internship in this round.</p>
+{% else %}
+  <p>Allotment not yet run.</p>
+{% endif %}
+{% endblock %}

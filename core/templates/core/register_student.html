@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Student Registration</h2>
+<form method="post" class="col-md-6">
+  {% csrf_token %}
+  <h5>Account Details</h5>
+  {{ uform.as_p }}
+  <h5>Student Profile</h5>
+  {{ sform.as_p }}
+  <button type="submit" class="btn btn-success">Register</button>
+</form>
+{% endblock %}
